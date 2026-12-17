@@ -35,4 +35,20 @@ function App() {
   )
 }
 
-export default App;
+function Show() {
+  const [visible, setVisible] = useState(true);
+
+  return (
+    <div>
+      <button id='show' onClick={() => setVisible(true)}>
+        Mostrar
+      </button>
+      <button id='unshow' onClick={() => setVisible(false)}>
+        Ocultar
+      </button>
+      {visible && <p id='parrafo'>Texto de prueba</p>}
+    </div>
+  )
+}
+
+export default Show;
