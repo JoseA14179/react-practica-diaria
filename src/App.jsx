@@ -21,4 +21,18 @@ function Contador() {
   )
 }
 
-export default Contador;
+function Saludo({ nombre, edad }) {
+  return <h1>Hola {nombre}, tienes {edad} años</h1>;
+}
+
+function App() {
+  return (
+    <div>
+      <Saludo nombre="María" edad={30}/>;
+      <Saludo nombre="Carlos" edad={20}/>;
+      <Saludo nombre="Ana" edad={40}/>;
+    </div>
+  )
+}
+
+export default App;
