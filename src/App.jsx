@@ -67,6 +67,20 @@ function ContadorLimite() {
         Restar
       </button>
       <p id='result' >{count}</p>
+      <TarjetaCliente nombre="María Garcia" email="maria@gmail.com" activo={true}/>
+      <TarjetaCliente nombre="Carlos Perez" email="perez@gmail.com" activo={false}/>
+    </div>
+  )
+}
+
+function TarjetaCliente({ nombre, email, activo }) {
+  return (
+    <div>
+      <h3>{nombre}</h3>
+      <p>{email}</p>
+      <p style={{ color: activo ? "green" : "red" }}>
+        {activo ? "Activo" : "Inactivo" }
+      </p>
     </div>
   )
 }
