@@ -28,6 +28,7 @@ function Saludo({ nombre, edad }) {
 function App() {
   return (
     <div>
+      <Contador/>;
       <Saludo nombre="María" edad={30}/>;
       <Saludo nombre="Carlos" edad={20}/>;
       <Saludo nombre="Ana" edad={40}/>;
@@ -40,6 +41,8 @@ function Show() {
 
   return (
     <div>
+      <App/>
+      <ContadorLimite/>
       <button id='show' onClick={() => setVisible(true)}>
         Mostrar
       </button>
@@ -47,6 +50,23 @@ function Show() {
         Ocultar
       </button>
       {visible && <p id='parrafo'>Texto de prueba</p>}
+    </div>
+  )
+}
+
+
+function ContadorLimite() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <button id='btn-sumar' onClick={() => setCount(c => c + 1)} disabled={count === 10}>
+        Sumar
+      </button>
+      <button id='btn-restar' onClick={() => setCount(c => c - 1)} disabled={count === 0}>
+        Restar
+      </button>
+      <p id='result' >{count}</p>
     </div>
   )
 }
