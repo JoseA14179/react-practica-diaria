@@ -26,12 +26,23 @@ function Saludo({ nombre, edad }) {
 }
 
 function App() {
+  const clientes = [
+    {id: 1, nombre: "María"},
+    {id: 2, nombre: "Carlos"},
+    {id: 3, nombre: "Ana"}
+  ]
+
   return (
     <div>
       <Contador/>;
       <Saludo nombre="María" edad={30}/>;
       <Saludo nombre="Carlos" edad={20}/>;
       <Saludo nombre="Ana" edad={40}/>;
+      <ul>
+        {clientes.map((cliente) => (
+          <li key={cliente.id}>{cliente.nombre}</li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -66,7 +77,7 @@ function ContadorLimite() {
       <button id='btn-restar' onClick={() => setCount(c => c - 1)} disabled={count === 0}>
         Restar
       </button>
-      <p id='result' >{count}</p>
+      <p id='result'>{count}</p>
       <TarjetaCliente nombre="María Garcia" email="maria@gmail.com" activo={true}/>
       <TarjetaCliente nombre="Carlos Perez" email="perez@gmail.com" activo={false}/>
     </div>
@@ -84,5 +95,7 @@ function TarjetaCliente({ nombre, email, activo }) {
     </div>
   )
 }
+
+
 
 export default Show;
