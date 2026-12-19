@@ -32,6 +32,12 @@ function App() {
     {id: 3, nombre: "Ana"}
   ])
 
+  const [nombre, setNombre] = useState("");
+  const [buscador, setBuscador] = useState("");
+  const ClientesFiltrados = clientes.filter((cliente) => 
+    cliente.nombre.toLowerCase().includes(buscador.toLocaleLowerCase())
+  )
+
   return (
     <div>
       <Contador/>;
@@ -39,16 +45,22 @@ function App() {
       <Saludo nombre="Carlos" edad={20}/>;
       <Saludo nombre="Ana" edad={40}/>;
       <ul>
-        {clientes.map((cliente) => (
+        {ClientesFiltrados.map((cliente) => (
           <li key={cliente.id}>
             {cliente.nombre}
             <button onClick={() => setClientes(clientes.filter(c => c.id !== cliente.id))}>
               Borrar
             </button>
           </li>
-          
         ))}
       </ul>
+      <input value={nombre} onChange={(e) => setNombre(e.target.value)}/>
+      <button onClick={() => {
+        setClientes([...clientes, { id: Date.now(), nombre: nombre }])
+        setNombre("")}}>
+          Añadir
+      </button>
+      <input value={buscador} onChange={(e) => setBuscador(e.target.value)} placeholder='Buscar clientes...'/>
     </div>
   )
 }
