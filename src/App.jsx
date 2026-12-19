@@ -26,11 +26,11 @@ function Saludo({ nombre, edad }) {
 }
 
 function App() {
-  const clientes = [
+  const [clientes, setClientes] = useState([
     {id: 1, nombre: "María"},
     {id: 2, nombre: "Carlos"},
     {id: 3, nombre: "Ana"}
-  ]
+  ])
 
   return (
     <div>
@@ -40,7 +40,13 @@ function App() {
       <Saludo nombre="Ana" edad={40}/>;
       <ul>
         {clientes.map((cliente) => (
-          <li key={cliente.id}>{cliente.nombre}</li>
+          <li key={cliente.id}>
+            {cliente.nombre}
+            <button onClick={() => setClientes(clientes.filter(c => c.id !== cliente.id))}>
+              Borrar
+            </button>
+          </li>
+          
         ))}
       </ul>
     </div>
